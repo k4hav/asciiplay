@@ -1,4 +1,9 @@
+
 # asciplay
+
+## Demo
+
+![Demo](assets/demo.gif)
 
 Convert any MP4 video into a colored ASCII art video, keeping the original audio.
 
@@ -164,10 +169,6 @@ asciplay example.mp4
 | `Cannot read video` | Check the file name and path. Names are case-sensitive on Linux |
 | `FFmpeg failed` | Install FFmpeg and run the command again |
 
-## Demo
 
-![Demo](assets/demo.gif)
 
-## Demo
 
-![Demo](assets/demo.gif)
