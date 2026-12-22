@@ -3,7 +3,7 @@
 
 ## Demo
 
-![Demo](assets/demo.gif)
+![Demo](assets/demo.gif) ![Demo](assets/demo.gif)
 
 Convert any MP4 video into a colored ASCII art video, keeping the original audio.
 
