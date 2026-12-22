@@ -163,3 +163,11 @@ asciplay example.mp4
 | `Could not find ... OpenCV` | Install OpenCV (step 1), delete the `build` folder, build again |
 | `Cannot read video` | Check the file name and path. Names are case-sensitive on Linux |
 | `FFmpeg failed` | Install FFmpeg and run the command again |
+
+## Demo
+
+![Demo](assets/demo.gif)
+
+## Demo
+
+![Demo](assets/demo.gif)
