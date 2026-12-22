@@ -1,0 +1,8 @@
+build/
+*.mp4
+*.mkv
+*.avi
+*.webm
+.vscode/
+.idea/
+*.swp
