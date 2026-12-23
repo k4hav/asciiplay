@@ -6,7 +6,7 @@
 
 ![C++17](https://img.shields.io/badge/C%2B%2B-17-blue)
 ![OpenCV](https://img.shields.io/badge/OpenCV-4-green)
-![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux-lightgrey)
+![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey)
 ![License](https://img.shields.io/badge/license-Apache%202.0-orange)
 
 </div>
@@ -37,6 +37,7 @@
 ## Contents
 
 - [Windows](#windows)
+- [macOS](#macos)
 - [Linux](#linux)
 - [Usage](#usage)
 - [How it works](#how-it-works)
@@ -77,6 +78,51 @@ explorer .
 ./build/asciplay.exe photo.jpg
 ./build/asciplay.exe example.mp4
 ```
+
+## macOS
+
+**1. Install the developer tools and Homebrew**
+
+Open **Terminal** and run:
+
+```sh
+xcode-select --install
+```
+
+Then install [Homebrew](https://brew.sh) if you do not have it.
+
+**2. Install the tools**
+
+```sh
+brew install cmake opencv ffmpeg
+```
+
+**3. Download and build**
+
+```sh
+git clone https://github.com/k4hav/asciiplay.git
+cd asciiplay
+cmake -S . -B build
+cmake --build build
+```
+
+**4. Add your photo or video**
+
+Copy your file into the `asciiplay` folder. For example:
+
+```sh
+cp ~/Pictures/photo.jpg .
+cp ~/Movies/example.mp4 .
+```
+
+**5. Convert it**
+
+```sh
+./build/asciplay photo.jpg
+./build/asciplay example.mp4
+```
+
+To run `asciplay` from any folder, follow the optional step in the [Linux](#linux) section. On macOS, add the `PATH` line to `~/.zshrc`.
 
 ## Linux
 
@@ -144,7 +190,7 @@ After that, `asciplay photo.jpg` works from any folder.
 asciplay <video or image> [columns] [--bw]
 ```
 
-The examples below are for Linux. On Windows, use `./build/asciplay.exe` in place of `./build/asciplay`.
+The examples below are for macOS and Linux. On Windows, use `./build/asciplay.exe` in place of `./build/asciplay`.
 
 | Command | Result |
 | --- | --- |
