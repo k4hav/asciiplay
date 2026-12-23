@@ -38,10 +38,10 @@
 
 - [Windows](#windows)
 - [Linux](#linux)
+- [macOS (untested)](#macos)
 - [Usage](#usage)
 - [How it works](#how-it-works)
 - [Troubleshooting](#troubleshooting)
-- [macOS (untested)](#macos)
 
 ## Windows
 
@@ -182,55 +182,6 @@ fish_add_path ~/.local/bin
 
 After that, `asciplay photo.jpg` works from any folder.
 
-## Usage
-
-```
-asciplay <video or image> [columns] [--bw]
-```
-
-The examples below are for macOS and Linux. On Windows, use `./build/asciplay.exe` in place of `./build/asciplay`.
-
-| Command | Result |
-| --- | --- |
-| `./build/asciplay photo.jpg` | Color image |
-| `./build/asciplay photo.jpg --bw` | Black and white image |
-| `./build/asciplay example.mp4` | Color video with audio |
-| `./build/asciplay example.mp4 --bw` | Black and white video with audio |
-| `./build/asciplay photo.jpg 80` | Bigger characters |
-| `./build/asciplay photo.jpg 250` | More detail |
-
-`columns` is the number of characters per row. The default is `160`, and the range is `20` to `400`.
-
-**Output files** are saved next to the original:
-
-| Input | Color | Black and white |
-| --- | --- | --- |
-| `photo.jpg` | `photoascii.png` | `photoascii_bw.png` |
-| `example.mp4` | `exampleascii.mp4` | `exampleascii_bw.mp4` |
-
-Press `q` or `Esc` to close the popup window.
-
-Supported image formats: `.jpg`, `.jpeg`, `.png`, `.bmp`, `.webp`
-
-Put quotes around names that contain spaces: `./build/asciplay "my photo.jpg"`
-
-## How it works
-
-1. OpenCV reads the image, or the video one frame at a time.
-2. Each frame is shrunk so that one pixel matches one character cell, and its brightness is corrected.
-3. Brightness picks a character from `" .:-=+*#%@"`.
-4. The character is drawn on black, in the pixel's color or in gray with `--bw`.
-5. For videos, FFmpeg adds the original audio back.
-
-## Troubleshooting
-
-| Problem | Fix |
-| --- | --- |
-| `Could not find ... OpenCV` | Install the tools again, delete the `build` folder and rebuild |
-| `Cannot read video` or `Cannot read image` | Check the file name and path |
-| `FFmpeg failed` | Install FFmpeg and run the command again |
-| `Could not open ffplay` | The file is already saved. Open it in any viewer |
-
 ## macOS
 
 > [!WARNING]
@@ -279,6 +230,55 @@ cp ~/Movies/example.mp4 .
 ```
 
 To run `asciplay` from any folder, follow the optional step in the [Linux](#linux) section. On macOS, add the `PATH` line to `~/.zshrc`.
+
+## Usage
+
+```
+asciplay <video or image> [columns] [--bw]
+```
+
+The examples below are for macOS and Linux. On Windows, use `./build/asciplay.exe` in place of `./build/asciplay`.
+
+| Command | Result |
+| --- | --- |
+| `./build/asciplay photo.jpg` | Color image |
+| `./build/asciplay photo.jpg --bw` | Black and white image |
+| `./build/asciplay example.mp4` | Color video with audio |
+| `./build/asciplay example.mp4 --bw` | Black and white video with audio |
+| `./build/asciplay photo.jpg 80` | Bigger characters |
+| `./build/asciplay photo.jpg 250` | More detail |
+
+`columns` is the number of characters per row. The default is `160`, and the range is `20` to `400`.
+
+**Output files** are saved next to the original:
+
+| Input | Color | Black and white |
+| --- | --- | --- |
+| `photo.jpg` | `photoascii.png` | `photoascii_bw.png` |
+| `example.mp4` | `exampleascii.mp4` | `exampleascii_bw.mp4` |
+
+Press `q` or `Esc` to close the popup window.
+
+Supported image formats: `.jpg`, `.jpeg`, `.png`, `.bmp`, `.webp`
+
+Put quotes around names that contain spaces: `./build/asciplay "my photo.jpg"`
+
+## How it works
+
+1. OpenCV reads the image, or the video one frame at a time.
+2. Each frame is shrunk so that one pixel matches one character cell, and its brightness is corrected.
+3. Brightness picks a character from `" .:-=+*#%@"`.
+4. The character is drawn on black, in the pixel's color or in gray with `--bw`.
+5. For videos, FFmpeg adds the original audio back.
+
+## Troubleshooting
+
+| Problem | Fix |
+| --- | --- |
+| `Could not find ... OpenCV` | Install the tools again, delete the `build` folder and rebuild |
+| `Cannot read video` or `Cannot read image` | Check the file name and path |
+| `FFmpeg failed` | Install FFmpeg and run the command again |
+| `Could not open ffplay` | The file is already saved. Open it in any viewer |
 
 ## License
 
