@@ -49,6 +49,9 @@
 
 Download and install [MSYS2](https://www.msys2.org). Then open **MSYS2 UCRT64** from the Start menu. Run the commands below in that window. To use CMD instead, see [Using Command Prompt](#using-command-prompt-cmd-instead).
 
+> [!TIP]
+> **Ctrl + V does not paste in the MSYS2 window.** Yes, really. Decades of muscle memory, defeated by one terminal. Press **Insert** or **Shift + Insert** instead, or right-click and choose **Paste**. To copy, select the text and press **Ctrl + Insert**.
+
 **2. Install the tools**
 
 ```sh
